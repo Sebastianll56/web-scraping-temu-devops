@@ -1,193 +1,152 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Web Scraping Temu | Proyecto DevOps</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            color: #263238;
-            line-height: 1.7;
-        }
-
-        header {
-            background: #123b57;
-            color: white;
-            padding: 45px 20px;
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 30px;
-            margin-bottom: 10px;
-        }
-
-        header p {
-            color: #d9e8f1;
-        }
-
-        main {
-            max-width: 950px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        section {
-            background: white;
-            padding: 25px;
-            margin-bottom: 22px;
-            border-radius: 10px;
-            box-shadow: 0 2px 9px #00000010;
-        }
-
-        h2 {
-            color: #17628a;
-            margin-bottom: 14px;
-        }
-
-        ul {
-            padding-left: 25px;
-        }
-
-        .producto {
-            border-left: 5px solid #16a085;
-            padding-left: 18px;
-        }
-
-        .estado {
-            display: inline-block;
-            background: #d9f5e5;
-            color: #187343;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-weight: bold;
-            margin-top: 10px;
-        }
-
-        a {
-            color: #17628a;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        footer {
-            background: #123b57;
-            color: white;
-            text-align: center;
-            padding: 25px;
-            margin-top: 40px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplicación académica para consultar y analizar datos observados del portátil SUXI 2026 publicado en Temu.">
+  <title>Panel de análisis | Portátil SUXI 2026</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
 </head>
-
 <body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="Inicio del panel">
+        <span class="brand-mark" aria-hidden="true">DA</span>
+        <span><strong>Datos & Análisis</strong><small>Proyecto académico · DevOps</small></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#resumen">Resumen</a>
+        <a href="#analisis">Analizador</a>
+        <a href="#metodologia">Metodología</a>
+      </nav>
+    </div>
+  </header>
 
-    <header>
-        <h1>Análisis de productos de comercio electrónico</h1>
-        <p>Web Scraping y automatización DevOps</p>
-        <span class="estado">Proyecto académico</span>
-    </header>
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">EVIDENCIA DE APRENDIZAJE 3 · OPTIMIZACIÓN DE PROCESOS</p>
+        <h1>Panel de análisis de producto</h1>
+        <p class="hero-lead">Consulta los datos documentados del portátil SUXI 2026 y realiza una evaluación sencilla del precio frente a un presupuesto definido.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#analisis">Abrir analizador</a>
+          <a class="button button-secondary" id="product-link" href="https://www.temu.com/co/suxi-2026--portatil--de--de-15-6-pulgadas-16gb-ddr4-128-256-512gb-ssd-procesador--de--rendimiento-pantalla-hd-gran-capacidad-de-bateria-camara-hd-ideal-para--de--entretenimiento-estudio-y-videoconferencias-g-607516930985007.html" target="_blank" rel="noopener noreferrer">Ver publicación de referencia ↗</a>
+        </div>
+      </div>
+      <aside class="hero-note">
+        <span class="note-label">Producto seleccionado</span>
+        <h2>Portátil SUXI 2026</h2>
+        <p>15,6 pulgadas · 16 GB DDR4 · 128 GB SSD</p>
+        <span class="source-pill"><span class="status-dot"></span> Datos observados en captura</span>
+      </aside>
+    </section>
 
-    <main>
+    <section id="resumen" class="section-block">
+      <div class="section-heading">
+        <div><p class="eyebrow">VISTA GENERAL</p><h2>Indicadores observados</h2></div>
+        <p class="section-description">Los valores corresponden a la captura aportada para la práctica; no representan una consulta en vivo.</p>
+      </div>
+      <div class="metrics-grid">
+        <article class="metric-card metric-price">
+          <span class="metric-label">Precio observado</span>
+          <strong id="metric-price">$900.646</strong>
+          <small>COP · variante de 128 GB SSD</small>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Calificación</span>
+          <strong id="metric-rating">5,0 <span class="metric-unit">/ 5</span></strong>
+          <div class="rating-track" aria-label="Calificación observada: 5 de 5"><span id="rating-bar"></span></div>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Reseñas visibles</span>
+          <strong id="metric-reviews">5</strong>
+          <small>Conteo mostrado en la captura</small>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Ventas visibles</span>
+          <strong id="metric-sales">35</strong>
+          <small>Indicador mostrado en la captura</small>
+        </article>
+      </div>
+    </section>
 
-        <section>
-            <h2>Descripción del proyecto</h2>
-            <p>
-                Este proyecto aplica técnicas de extracción y procesamiento
-                de información mediante Python y BeautifulSoup.
-                Se utilizan herramientas de control de versiones,
-                pruebas automatizadas e integración continua con GitHub Actions.
-            </p>
-        </section>
+    <section class="details-layout">
+      <article class="panel-card">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">FICHA TÉCNICA</p><h2>Características del artículo</h2></div>
+        </div>
+        <dl class="spec-list">
+          <div><dt>Procesador</dt><dd>Intel 6500Y</dd></div>
+          <div><dt>Memoria RAM</dt><dd>16 GB DDR4</dd></div>
+          <div><dt>Almacenamiento</dt><dd>128 GB SSD</dd></div>
+          <div><dt>Pantalla</dt><dd>15,6 pulgadas HD IPS</dd></div>
+          <div><dt>Plataforma</dt><dd>Temu</dd></div>
+        </dl>
+        <p class="small-note">Las especificaciones técnicas se transcribieron del anuncio visible en la captura y no se verificaron de forma independiente.</p>
+      </article>
 
-        <section>
-            <h2>Producto seleccionado</h2>
-            <div class="producto">
-                <h3>Portátil SUXI 2026 de 15,6 pulgadas</h3>
-                <p><strong>Plataforma:</strong> Temu</p>
-                <p><strong>Precio observado:</strong> $900.646 COP</p>
-                <p><strong>Memoria RAM:</strong> 16 GB DDR4</p>
-                <p><strong>Almacenamiento seleccionado:</strong> 128 GB SSD</p>
-                <p><strong>Calificación observada:</strong> 5,0</p>
-                <p>
-                    Los datos corresponden a una captura de la publicación
-                    y no a una extracción en vivo de Temu.
-                </p>
-                <p>
-                    <a href="https://www.temu.com/co/suxi-2026--portatil--de--de-15-6-pulgadas-16gb-ddr4-128-256-512gb-ssd-procesador--de--rendimiento-pantalla-hd-gran-capacidad-de-bateria-camara-hd-ideal-para--de--entretenimiento-estudio-y-videoconferencias-g-607516930985007.html"
-                       target="_blank" rel="noopener noreferrer">
-                        Consultar publicación original
-                    </a>
-                </p>
-            </div>
-        </section>
+      <article class="panel-card analysis-card" id="analisis">
+        <p class="eyebrow">HERRAMIENTA INTERACTIVA</p>
+        <h2>Evaluador de presupuesto</h2>
+        <p class="section-description">Ingresa un presupuesto máximo para comparar ese valor con el precio observado del producto.</p>
+        <form id="budget-form" class="budget-form">
+          <label for="budget-input">Presupuesto disponible (COP)</label>
+          <div class="input-row">
+            <span class="currency-prefix">$</span>
+            <input id="budget-input" name="budget" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 1000000" required>
+            <button class="button button-primary" type="submit">Evaluar</button>
+          </div>
+          <small>El presupuesto es un dato que defines para la simulación; no proviene de Temu.</small>
+        </form>
+        <div id="budget-result" class="result-box" role="status" aria-live="polite">
+          <span class="result-icon" aria-hidden="true">i</span>
+          <p>Ingresa un presupuesto y selecciona “Evaluar” para obtener el resultado.</p>
+        </div>
+      </article>
+    </section>
 
-        <section>
-            <h2>Tecnologías utilizadas</h2>
-            <ul>
-                <li>Python para el procesamiento de información.</li>
-                <li>BeautifulSoup para el análisis de documentos HTML.</li>
-                <li>Pytest para las pruebas automatizadas.</li>
-                <li>Git para el control de versiones.</li>
-                <li>GitHub para la gestión del repositorio.</li>
-                <li>GitHub Actions para la integración continua.</li>
-                <li>GitHub Pages para la publicación de la documentación.</li>
-            </ul>
-        </section>
+    <section id="metodologia" class="section-block method-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">TRAZABILIDAD</p><h2>Cómo se obtuvieron los datos</h2></div>
+      </div>
+      <div class="method-grid">
+        <article class="method-card">
+          <span class="step-number">01</span>
+          <h3>Observación de la publicación</h3>
+          <p>Se seleccionó el portátil SUXI 2026 en Temu y se transcribieron los valores visibles en la captura aportada para la actividad.</p>
+        </article>
+        <article class="method-card">
+          <span class="step-number">02</span>
+          <h3>Procesamiento local</h3>
+          <p>Python y BeautifulSoup analizan un archivo HTML local de demostración. De allí se procesan título, precio, calificación y cantidad de reseñas.</p>
+        </article>
+        <article class="method-card">
+          <span class="step-number">03</span>
+          <h3>Aplicación y publicación</h3>
+          <p>Esta interfaz permite consultar los indicadores y evaluar un presupuesto. GitHub Actions ejecuta las pruebas y publica los archivos de <code>docs/</code> en GitHub Pages.</p>
+        </article>
+      </div>
+      <div class="notice">
+        <strong>Alcance y limitación:</strong> esta aplicación no consulta ni extrae información directamente de Temu. Los indicadores mostrados proceden de la captura y del HTML local de demostración. El precio, las reseñas, las ventas y la disponibilidad pueden cambiar en la plataforma.
+      </div>
+      <div class="data-actions">
+        <div><h3>Datos para consulta</h3><p>Descarga una copia JSON de los valores utilizados en esta aplicación.</p></div>
+        <button id="download-json" class="button button-outline" type="button">Descargar datos JSON ↓</button>
+      </div>
+    </section>
 
-        <section>
-            <h2>Pruebas automatizadas</h2>
-            <p>
-                El proyecto dispone de pruebas con Pytest para verificar
-                la extracción del título, precio, calificación y reseñas,
-                así como el comportamiento ante documentos sin datos.
-            </p>
-            <span class="estado">2 pruebas aprobadas en la ejecución verificada</span>
-        </section>
+    <section class="academic-strip">
+      <div><span>ESTUDIANTE</span><strong>Sebastian Londoño Londoño</strong></div>
+      <div><span>INSTITUCIÓN</span><strong>IU DIGITAL DE ANTIOQUIA</strong></div>
+      <div><span>ASIGNATURA</span><strong>Programación para Análisis de Datos</strong></div>
+      <div><span>DOCENTE</span><strong>Andres Felipe Palacio Angel</strong></div>
+    </section>
+  </main>
 
-        <section>
-            <h2>Flujo de trabajo DevOps</h2>
-            <p>
-                El desarrollo utiliza ramas, commits y solicitudes de
-                integración (Pull Requests). GitHub Actions ejecuta
-                automáticamente las pruebas cuando se realizan cambios
-                en la rama principal o se proponen modificaciones.
-            </p>
-            <p>
-                La publicación de esta documentación se realizará
-                mediante GitHub Pages.
-            </p>
-        </section>
-
-        <section>
-            <h2>Información académica</h2>
-            <p><strong>Estudiante:</strong> Sebastian Londoño Londoño</p>
-            <p><strong>Institución:</strong> IU DIGITAL DE ANTIOQUIA</p>
-            <p><strong>Asignatura:</strong> Programación para Análisis de Datos</p>
-            <p><strong>Docente:</strong> Andres Felipe Palacio Angel</p>
-            <p><strong>Proyecto:</strong> Evidencia de aprendizaje 2</p>
-        </section>
-
-    </main>
-
-    <footer>
-        <p>Proyecto académico de desarrollo y automatización DevOps</p>
-        <p>2026 - IU DIGITAL DE ANTIOQUIA</p>
-    </footer>
-
+  <footer class="site-footer">
+    <p>Aplicación académica de análisis de productos y optimización de procesos de desarrollo.</p>
+    <p>Git · GitHub Actions · Pytest · GitHub Pages</p>
+  </footer>
 </body>
 </html>

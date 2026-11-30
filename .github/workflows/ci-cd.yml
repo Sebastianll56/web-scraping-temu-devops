@@ -1,7 +1,16 @@
 
+# ============================================================
+# CI/CD - WEB SCRAPING TEMU
+# Evidencia de aprendizaje 3
+# Automatización de pruebas y despliegue continuo
+# ============================================================
+
 name: CI-CD - Web Scraping Temu
 
-# Eventos que activan el flujo de trabajo.
+# ------------------------------------------------------------
+# 1. EVENTOS QUE ACTIVAN EL PIPELINE
+# ------------------------------------------------------------
+
 on:
   push:
     branches:
@@ -11,56 +20,84 @@ on:
     branches:
       - main
 
-# Permisos generales del workflow.
+# ------------------------------------------------------------
+# 2. PERMISOS GENERALES
+# ------------------------------------------------------------
+
 permissions:
   contents: read
 
+# ------------------------------------------------------------
+# 3. TRABAJOS DEL PIPELINE
+# ------------------------------------------------------------
+
 jobs:
 
-  # ==========================================
+  # ==========================================================
   # JOB 1: INTEGRACION CONTINUA (CI)
-  # ==========================================
+  # ==========================================================
+
   pruebas:
-    name: Ejecutar pruebas automatizadas
-    runs-on: ubuntu-24.04
+    name: Ejecutar pruebas Python y JavaScript
+    runs-on: ubuntu-latest
 
     steps:
 
-      # Descargar el codigo del repositorio.
+      # Descargar el repositorio.
       - name: Descargar codigo del repositorio
         uses: actions/checkout@v7
 
-      # Configurar la version de Python.
+      # Configurar Python.
       - name: Configurar Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
-          cache: pip
+          python-version: '3.12'
 
-      # Instalar las dependencias.
-      - name: Instalar dependencias
+      # Configurar Node.js.
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      # Instalar las dependencias de Python.
+      - name: Instalar dependencias Python
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          python -m pip install -r requirements.txt
 
-      # Ejecutar las pruebas automatizadas.
-      - name: Ejecutar pruebas con Pytest
+      # Comprobar la sintaxis de JavaScript.
+      - name: Validar sintaxis JavaScript
+        run: node --check docs/assets/app.js
+
+      # Ejecutar las nueve pruebas JavaScript.
+      - name: Ejecutar pruebas JavaScript
+        run: node --test tests/test_app.js
+
+      # Ejecutar las pruebas de Python.
+      - name: Ejecutar pruebas Python
+        run: python -m pytest -v
+
+      # Comprobar la estructura de la aplicación.
+      - name: Verificar archivos de la aplicacion web
         run: |
-          python -m pytest -v
+          test -f docs/index.html
+          test -f docs/assets/app.js
+          test -f docs/assets/styles.css
 
-  # ==========================================
+  # ==========================================================
   # JOB 2: DESPLIEGUE CONTINUO (CD)
-  # ==========================================
+  # ==========================================================
+
   despliegue:
     name: Publicar documentacion en GitHub Pages
 
-    # El despliegue depende de que las pruebas pasen.
+    # El despliegue se realiza solamente después de las pruebas
+    # y cuando los cambios llegan a la rama principal.
     needs: pruebas
 
-    # Solo publicar cuando los cambios lleguen a main.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
 
     # Permisos necesarios para publicar en GitHub Pages.
     permissions:
@@ -68,7 +105,7 @@ jobs:
       pages: write
       id-token: write
 
-    # Entorno de publicacion.
+    # Entorno de publicación.
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -76,21 +113,20 @@ jobs:
     steps:
 
       # Descargar nuevamente el repositorio.
-      # Cada job utiliza un entorno independiente.
       - name: Descargar codigo del repositorio
         uses: actions/checkout@v7
 
       # Configurar GitHub Pages.
       - name: Configurar GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
-      # Cargar los archivos HTML de la carpeta docs.
+      # Preparar y cargar los archivos HTML.
       - name: Cargar archivos de la pagina
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./docs
 
-      # Publicar la pagina web.
+      # Publicar la aplicación web.
       - name: Publicar pagina web
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
